@@ -85,19 +85,4 @@ python -m aoc2025.day02
 # etc.
 ```
 
-Each module prints the answers for part 1 and part 2 to standard output.
-
-## Running tests
-
-Tests use pytest and verify both the parsing and the expected answers for the examples from the problem statements (and optionally the full inputs).
-
-```bash
-pytest
-```
-
-You can run tests for a single day:
-
-```bash
-pytest tests/test_day01.py
-```
 This project is maintained as a public showcase of Python problem-solving and coding practices. 
