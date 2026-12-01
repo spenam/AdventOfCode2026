@@ -18,14 +18,6 @@ A typical layout (adapt names if yours differ):
 
     * `input_fetcher.py` – helper for downloading and caching inputs.
 
-* `inputs/2025/`
-    * `input_01.txt`, `input_02.txt`, … – cached puzzle inputs.
-* `tests/`
-    * `test_01.py`, `test_02.py`, … – tests using the official examples.
-    `requirements.txt` – dependencies.
-    `.gitignore` – ignores virtualenvs, caches, etc.
-    `.github/workflows/ci.yml` – run tests and linters on each push.
-
 ## Installation
 
 Use virtualenv to install:
