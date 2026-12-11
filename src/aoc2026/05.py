@@ -1,11 +1,12 @@
 from input_fetcher import get_input
+from itertools import combinations_with_replacement
 
 
 def intolist(n):
     return list(map(int, str(n)))
 
-def listtoint(lst):
-    return int(''.join(map(str,numList)))
+def listoint(lst):
+    return int(''.join(map(str,lst)))
 
 def bksp(n):
     """Backspace function to remove the last character from a list."""
@@ -54,7 +55,7 @@ def divtwo(n):
 
 def nine(n):
     lst = intolist(n)
-    if len(lst) > 1:
+    if len(lst) > 1 or lst[0] != 0:
         lst.append(9)
     else:
         lst = [9]
@@ -62,11 +63,15 @@ def nine(n):
 
 def two(n):
     lst = intolist(n)
-    if len(lst) > 1:
+    if len(lst) > 1 or lst[0] != 0:
         lst.append(2)
     else:
         lst = [2]
     return listoint(lst)
+
+listoffunctions = [bksp, nine, two, timesfive, octal, onetonine, zerotothree, timesnine, divtwo]
+#listoffunctions = [bksp, nine, octal, onetonine, timesnine, divtwo]
+
 
 
 
@@ -84,6 +89,21 @@ def parse_input(text: str) -> list:
 
 def part1(instructions: list[str]) -> int:
     """Compute the answer for part 1."""
+    steps = combinations_with_replacement(listoffunctions,2)
+    numbers = set()
+    for f1, f2 in steps:
+        for l in [2,3,9]:
+        #for l in [9]:
+            #print(f1.__name__, f2.__name__, l)#
+            n1 = f2(f1(l))
+            n2 = f1(f2(l))
+            print(n1, n2)
+            numbers.add(n1)
+            numbers.add(n2)
+    print(sorted(numbers))
+    print(sum(sorted(numbers)))
+
+    
     
 
 
@@ -93,11 +113,11 @@ def part2(instructions: list[int]) -> int:
     
 def main() -> None:
     raw = get_input(year=2026, day=5)
-    instructions = parse_input(raw)
+    instructions = ""
 
     print(instructions)
 
-    #answer1 = part1(instructions)
+    answer1 = part1(instructions)
     #answer2 = part2(instructions)
 
     #print("Answer to part one:", answer1)
