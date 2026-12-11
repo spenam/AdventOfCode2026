@@ -52,6 +52,22 @@ def timesnine(n):
 def divtwo(n):
     return(n//2)
 
+def nine(n):
+    lst = intolist(n)
+    if len(lst) > 1:
+        lst.append(9)
+    else:
+        lst = [9]
+    return listoint(lst)
+
+def two(n):
+    lst = intolist(n)
+    if len(lst) > 1:
+        lst.append(2)
+    else:
+        lst = [2]
+    return listoint(lst)
+
 
 
 
