@@ -93,11 +93,8 @@ def part1(instructions: list[str]) -> int:
     numbers = set()
     for f1, f2 in steps:
         for l in [2,3,9]:
-        #for l in [9]:
-            #print(f1.__name__, f2.__name__, l)#
             n1 = f2(f1(l))
             n2 = f1(f2(l))
-            print(n1, n2)
             numbers.add(n1)
             numbers.add(n2)
     print(sorted(numbers))
@@ -109,6 +106,24 @@ def part1(instructions: list[str]) -> int:
 
 def part2(instructions: list[int]) -> int:
     """Compute the answer for part 2."""
+    numbers = {2,3,9}
+    done = True
+    while done:
+        count = 0
+        iternumbers = list(numbers)
+        for s in iternumbers:
+            for f in listoffunctions:
+                n = f(s)
+                if n < 10000 and n not in numbers:
+                    numbers.add(n)
+                    count += 1
+            print(count)
+        if count == 0:
+            done = False
+
+                
+    print(sorted(numbers))
+    print(sum(sorted(numbers)))
 
     
 def main() -> None:
@@ -118,7 +133,7 @@ def main() -> None:
     print(instructions)
 
     answer1 = part1(instructions)
-    #answer2 = part2(instructions)
+    answer2 = part2(instructions)
 
     #print("Answer to part one:", answer1)
     #print("Answer to part two:", answer2)
